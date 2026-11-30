@@ -9,7 +9,7 @@
 files = ["/usr/share/umbriel/effects/border/pulse/effect.toml"]
 
 [include.optional]
-files = ["noctalia.toml"]
+files = ["noctalia-shaders.toml", "noctalia.toml"]
 
 # ==============================================================================
 # General
@@ -164,6 +164,7 @@ numlock_toggle = true
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 
 "Mod+Comma" = "spawn noctalia msg settings-toggle"
+"Mod+Shift+Comma" = "spawn noctalia msg panel-toggle barrulus/umbriel-shaders:shaders"
 "Mod+Tab" = "spawn noctalia msg window-switcher"
 "Mod+X" = "spawn noctalia msg panel-toggle session"
 "Mod+Y" = "spawn noctalia msg panel-toggle wallpaper"
@@ -209,10 +210,10 @@ numlock_toggle = true
 "Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+R" = "window-cycle-primary-extent"
 "Mod+Shift+R" = "window-cycle-primary-extent-back"
-"Mod+Minus" = "window-modify-primary-extent -0.02"
-"Mod+Equal" = "window-modify-primary-extent +0.02"
-"Mod+Shift+Minus" = "window-modify-secondary-extent -0.02"
-"Mod+Shift+Equal" = "window-modify-secondary-extent +0.02"
+"Mod+Minus" = "window-modify-primary-extent -0.01"
+"Mod+Equal" = "window-modify-primary-extent +0.01"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.01"
+"Mod+Shift+Equal" = "window-modify-secondary-extent +0.01"
 "Mod+Alt+H" = "window-consume-or-expel-left"
 "Mod+Alt+L" = "window-consume-or-expel-right"
 # Needs layout.mode = "dwindle".
@@ -336,6 +337,13 @@ default_pinned = true
 [[window_rule]]
 match.app_id = "^steam_app_.*$"
 confine_pointer = true
+
+[[window_rule]]
+match.app_id = "^zen$"
+blur = true
+# Transparent Zen leaves some areas fully transparent even with the custom CSS tint.
+# Disable Umbriel's default 0.5 alpha cutoff so those areas still show background blur.
+blur_ignore_alpha = 0.0
 
 # Show title bars only when the window's workspace uses the stacking layout.
 # Keep [appearance.title_bar] mode = "off" for other layouts.

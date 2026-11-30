@@ -12,6 +12,8 @@ order = [ "default" ]
     margin_ends = 0
     padding = 15
     position = "left"
+    radius_bottom_left = 0
+    radius_top_left = 0
     scale = 1.1
     start = [ "control-center", "bar", "workspaces" ]
     thickness = 50
@@ -109,8 +111,11 @@ position_vertical = "bottom_center"
 [plugin_settings."aabidk20/yt-music"]
 mini_placement = "attached"
 
+[plugin_settings."barrulus/umbriel-shaders"]
+shaders_position = "center"
+
 [plugins]
-enabled = [ "noctalia/notes", "noctalia/umbriel-companion" ]
+enabled = [ "noctalia/notes", "noctalia/umbriel-companion", "barrulus/umbriel-shaders" ]
 
 [shell]
 font_family = "Geist"
@@ -134,6 +139,7 @@ umbriel_overview_type_to_launch_enabled = true
 
     [shell.screen_corners]
     enabled = true
+    size = 12
 
 [theme]
 mode = "dark"
@@ -141,7 +147,7 @@ source = "wallpaper"
 wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
-    builtin_ids = [ "btop", "gtk3", "gtk4", "kcolorscheme", "kitty", "umbriel" ]
+    builtin_ids = [ "btop", "gtk3", "gtk4", "kcolorscheme", "kitty", "luciole", "umbriel" ]
     community_ids = [ "zen-browser", "lazyvim", "bat", "fzf", "lazygit", "starship", "yazi" ]
 
 [wallpaper]
