@@ -14,5 +14,4 @@ mode = "symlink-each"
 exclude = ["/theme.toml", "/package.toml"]
 
 [dotfiles]
-"~/.config/yazi/theme.toml/shared" = { source = "../../config/yazi/theme.toml", merge = true }
 "~/.config/yazi/package.toml/shared" = { source = "../../config/yazi/package.toml", merge = true }

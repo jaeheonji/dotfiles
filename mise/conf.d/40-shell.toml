@@ -36,6 +36,7 @@ exclude = ["/*"]
 [dotfile_groups.nushell.entries.config]
 source = "."
 mode = "symlink-each"
+exclude = ["autoload/80-themes.nu"]
 variants = [
   { os = "linux", target = "~/.config/nushell" },
   { os = "macos", target = "~/Library/Application Support/nushell" },

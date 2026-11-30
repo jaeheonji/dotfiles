@@ -2,16 +2,20 @@
 "pacman:noctalia" = "latest"
 "dnf:noctalia" = "latest"
 
+# Override only the default-theme group, leaving common groups selected.
+[dotfile_groups.default-theme]
+root = "config"
+exclude = ["/*"]
+
 [dotfiles]
 # Noctalia desktop settings
 "~/.config/noctalia/config.toml" = { source = "../config-extra/desktop/noctalia/config.toml", mode = "symlink" }
 
-# Leave bat and lazygit configs unmanaged in this profile
-"~/.config/bat" = { enabled = false }
-"~/.config/lazygit/config.yml" = { enabled = false }
-
 # Noctalia colorscheme for LazyVim
 "~/.config/nvim/lua/plugins/colorscheme.lua" = { source = "../config-extra/desktop/noctalia/template/lazyvim/colorscheme.lua", mode = "symlink" }
+
+# Noctalia flavor selection for Yazi
+"~/.config/yazi/theme.toml" = { source = "../config-extra/desktop/noctalia/template/yazi/theme.toml", mode = "copy" }
 
 # Noctalia fzf theme for Nushell
 [dotfiles."~/.config/nushell/autoload/90-noctalia.nu"]

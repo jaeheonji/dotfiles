@@ -6,4 +6,37 @@ root = "{{ config_source | dirname }}/.."
 tools = "{{ config_source | dirname }}/config.local.toml"
 
 [bootstrap]
-dotfile_groups = ["nushell", "yazi", "neovim"]
+dotfile_groups = ["nushell", "yazi", "neovim", "default-theme"]
+
+# Define the default themes.
+[dotfile_groups.default-theme]
+root = "config"
+exclude = ["/*"]
+
+[dotfile_groups.default-theme.entries."~/.config/bat"]
+source = "bat"
+mode = "symlink-each"
+
+[dotfile_groups.default-theme.entries.lazygit]
+source = "lazygit/config.yml"
+mode = "symlink"
+variants = [
+  { os = "linux", target = "~/.config/lazygit/config.yml" },
+  { os = "macos", target = "~/Library/Application Support/lazygit/config.yml" },
+]
+
+[dotfile_groups.default-theme.entries.nushell]
+source = "nushell/autoload/80-themes.nu"
+mode = "symlink"
+variants = [
+  { os = "linux", target = "~/.config/nushell/autoload/80-themes.nu" },
+  { os = "macos", target = "~/Library/Application Support/nushell/autoload/80-themes.nu" },
+]
+
+[dotfile_groups.default-theme.entries."~/.config/nvim/lua/plugins/colorscheme.lua"]
+source = "nvim/lua/plugins/colorscheme.lua"
+mode = "symlink"
+
+[dotfile_groups.default-theme.entries."~/.config/yazi/theme.toml"]
+source = "yazi/theme.toml"
+mode = "copy"
