@@ -5,7 +5,7 @@ nushell = "latest"
 zoxide = "latest"
 
 [bootstrap.hooks.post-dotfiles]
-description = "Generate Starship and zoxide integrations for Nushell"
+description = "Generate Nushell integrations"
 run = '''
 set -eu
 
@@ -25,6 +25,7 @@ generate() (
 
 generate starship starship init nu
 generate zoxide zoxide init nushell
+generate fzf fzf --nushell
 '''
 
 [dotfile_groups.nushell]
