@@ -20,10 +20,10 @@ mise bootstrap --from https://github.com/jaeheonji/dotfiles.git --config-dir mis
 
 ### install with profiles
 
-Use **`-E`** to enable extra profiles alongside the base setup. For example, this enables the Kitty terminal configuration and the font packages available for your platform.
+Use **`-E`** to enable extra profiles alongside the base setup. Add **`--save-env`** on the first bootstrap to save the selection in the local `miserc.local.toml`. Future runs, including `mise bootstrap --update`, reuse it without `-E`.
 
 ```bash
-mise -E kitty,fonts bootstrap --from https://github.com/jaeheonji/dotfiles.git --config-dir mise
+mise -E kitty,fonts bootstrap --from https://github.com/jaeheonji/dotfiles.git --config-dir mise --save-env
 ```
 
 ### set up on Fedora
@@ -33,7 +33,7 @@ Some tools in this setup are unavailable in Fedora's official package repositori
 Install the tools from the `fedora` profile first, then run the full bootstrap through **`mise exec`** so the dotfile hooks can find them on `PATH`.
 
 ```bash
-mise -E fedora bootstrap --from https://github.com/jaeheonji/dotfiles.git --config-dir mise --only tools
+mise -E fedora bootstrap --from https://github.com/jaeheonji/dotfiles.git --config-dir mise --only tools --save-env
 mise -E fedora exec -- mise -E fedora bootstrap
 ```
 
@@ -73,10 +73,14 @@ packages, dotfiles, and hooks together. Optional setups live in profile files.
 | `fedora` | Installs Starship, Yazi, and ouch through mise's tool backends. See the [Fedora setup](#set-up-on-fedora) for the required install order. |
 | `fonts` | Installs Pretendard, Geist, and Maple Mono NF on Arch Linux, or Maple Mono NF on macOS. |
 | `kitty` | Installs Kitty on Arch Linux, Fedora, and macOS and deploys its terminal configuration. |
-| `noctalia` | Installs Noctalia on Arch Linux and Fedora and applies its theme to LazyVim and fzf in Nushell. |
+| `noctalia` | Installs Noctalia on Arch Linux and Fedora, skips the default theme group, and deploys Noctalia theme settings for LazyVim, fzf in Nushell, and Yazi. |
 | `umbriel` | Installs Umbriel from Chaotic-AUR and Qt Engine from the AUR, then deploys their settings. |
 
 Profile sets are defined in [`mise/miserc.toml`](mise/miserc.toml). For example, `-E umbriel-desktop` enables `fonts`, `kitty`, `noctalia`, and `umbriel` together.
+
+### Switching themes
+
+The base setup deploys Catppuccin themes for bat, lazygit, Nushell/fzf, Neovim, and Yazi through the `default-theme` group. When switching profiles on an existing install, use `mise dot apply --prune` from your home directory to remove files left behind by inactive groups. Add `--dry-run` first to review removals, since pruning is not limited to theme files.
 
 ## License
 
