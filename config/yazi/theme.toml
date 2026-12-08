@@ -22,6 +22,7 @@ border_style  = { fg = "#7f849c" }
 syntect_theme = "~/.config/bat/themes/Catppuccin Mocha.tmTheme"
 
 [tabs]
+sep_inner = { open = "", close = "" }
 sep_outer = { open = "", close = "" }
 
 active   = { fg = "#1e1e2e", bg = "#cdd6f4", bold = true }
