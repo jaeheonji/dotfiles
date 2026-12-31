@@ -4,7 +4,7 @@ My scratch space for trying dotfile changes without touching my host. Not a test
 
 - `Containerfile.arch`: Arch Linux.
 - `Containerfile.fedora`: Fedora 44.
-- Both include Git and mise, copy `config/`, `config-extra/`, and `mise/` to `/opt/dotfiles`, and open Bash there. Rebuild after local changes.
+- Both include Git and mise, copy `config/`, `config-extra/`, and `mise/` to `/opt/dotfiles`, link `~/.config/mise` to its `mise/` directory, and open Bash there. Rebuild after local changes.
 
 ## Running with Podman
 
