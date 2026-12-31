@@ -8,10 +8,3 @@ def --env y [...args] {
 	}
 	rm -fp $tmp
 }
-
-# Set SHELL to Bash only when launching OpenCode.
-def --wrapped opencode [...args: string] {
-  with-env { SHELL: "/bin/bash" } {
-    ^opencode ...$args
-  }
-}
