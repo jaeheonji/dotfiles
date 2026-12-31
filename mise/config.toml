@@ -1,6 +1,8 @@
 [settings.dotfiles]
 # Use the repo root (one level above mise/) for dotfile source lookup and relative group roots.
-root = "{{ config_source | dirname }}/.."
+# mise_config_dir stays the same on every run. config_source is the checkout path on the first
+# `bootstrap --from` run and ~/.config/mise later, which makes mise remove symlink-each links.
+root = "{{ mise_config_dir }}/.."
 
 [settings.write_targets]
 tools = "{{ config_source | dirname }}/config.local.toml"

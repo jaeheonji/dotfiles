@@ -5,7 +5,8 @@
 "brew:ouch" = { os = "macos" }
 
 [bootstrap.hooks]
-post-dotfiles = "ya pkg install"
+# mise exec finds Yazi when it comes from [tools], installing it first if needed.
+post-dotfiles = "mise exec -- ya pkg install"
 
 [dotfile_groups.yazi]
 root = "config/yazi"

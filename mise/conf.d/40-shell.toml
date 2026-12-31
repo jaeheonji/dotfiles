@@ -23,7 +23,8 @@ generate() (
   mv -f "$tmp" "$autoload/$name.nu"
 )
 
-generate starship starship init nu
+# Starship may come from [tools], which hooks only see through mise exec.
+generate starship mise exec -- starship init nu
 generate zoxide zoxide init nushell
 generate fzf fzf --nushell
 '''
