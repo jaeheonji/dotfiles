@@ -76,7 +76,7 @@ packages, dotfiles, and hooks together. Optional setups live in profile files.
 | `fonts` | Installs Pretendard, Geist, and Maple Mono NF on Arch Linux, or Maple Mono NF on macOS. |
 | `kitty` | Installs Kitty on Arch Linux, Fedora, and macOS and deploys its terminal configuration. |
 | `noctalia` | Installs Noctalia on Arch Linux and Fedora, skips the default theme group, and deploys Noctalia theme settings for LazyVim, fzf in Nushell, and Yazi. |
-| `umbriel` | Installs Umbriel from Chaotic-AUR and Qt Engine from the AUR, then deploys their settings. |
+| `umbriel` | Installs Umbriel and Qt Engine from the AUR, then deploys their settings. |
 
 Profile sets are defined in [`mise/miserc.toml`](mise/miserc.toml). For example, `-E umbriel-desktop` enables `fonts`, `kitty`, `noctalia`, and `umbriel` together.
 

@@ -1,5 +1,5 @@
 [bootstrap.packages]
-"pacman:chaotic-aur/umbriel-git" = "latest"
+"pacman:umbriel" = "latest"
 "aur:qtengine" = "latest"
 
 [dotfiles]
