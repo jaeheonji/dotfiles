@@ -10,6 +10,8 @@ ENV MISE_TRUSTED_CONFIG_PATHS=/opt/dotfiles
 COPY config/ config/
 COPY config-extra/ config-extra/
 COPY mise/ mise/
+# dotfiles.root resolves through the global config directory.
+RUN mkdir -p "$HOME/.config" && ln -s /opt/dotfiles/mise "$HOME/.config/mise"
 
 RUN mise config
 CMD ["/bin/bash"]
