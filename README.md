@@ -10,6 +10,9 @@ Getting familiar with mise's bootstrap feature and the concepts behind it can ta
 
 ## Installation
 
+> [!WARNING]
+> This setup has only been tested on **Arch Linux**, **macOS (Darwin)**, and **Fedora**. Other environments are untested and may fail to bootstrap.
+
 [Install mise](https://mise.jdx.dev/installing-mise.html), then run the command below. On **Fedora**, use the [`fedora` profile](#set-up-on-fedora).
 
 ```bash
