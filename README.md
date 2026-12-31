@@ -10,7 +10,7 @@ Getting familiar with mise's bootstrap feature and the concepts behind it can ta
 
 ## Installation
 
-[Install mise](https://mise.jdx.dev/installing-mise.html), then run the command below. On **Fedora**, follow the [two-step setup](#set-up-on-fedora).
+[Install mise](https://mise.jdx.dev/installing-mise.html), then run the command below. On **Fedora**, use the [`fedora` profile](#set-up-on-fedora).
 
 ```bash
 mise bootstrap --from https://github.com/jaeheonji/dotfiles.git --config-dir mise
@@ -30,11 +30,10 @@ mise -E kitty,fonts bootstrap --from https://github.com/jaeheonji/dotfiles.git -
 
 Some tools in this setup are unavailable in Fedora's official package repositories. On Arch, I can use community sources such as the **AUR** through mise. For Fedora, I use mise's **tool backends** to install **Starship**, **Yazi**, and **ouch** without adding a third-party DNF repository.
 
-Install the tools from the `fedora` profile first, then run the full bootstrap through **`mise exec`** so the dotfile hooks can find them on `PATH`.
+Enable the `fedora` profile on the first bootstrap. The dotfile hooks run these tools through **`mise exec`**, which installs them when they are missing.
 
 ```bash
-mise -E fedora bootstrap --from https://github.com/jaeheonji/dotfiles.git --config-dir mise --only tools --save-env
-mise -E fedora exec -- mise -E fedora bootstrap
+mise -E fedora bootstrap --from https://github.com/jaeheonji/dotfiles.git --config-dir mise --save-env
 ```
 
 ## Layout
@@ -70,7 +69,7 @@ packages, dotfiles, and hooks together. Optional setups live in profile files.
 
 | Profile | What it adds |
 | --- | --- |
-| `fedora` | Installs Starship, Yazi, and ouch through mise's tool backends. See the [Fedora setup](#set-up-on-fedora) for the required install order. |
+| `fedora` | Installs Starship, Yazi, and ouch through mise's tool backends. See the [Fedora setup](#set-up-on-fedora). |
 | `fonts` | Installs Pretendard, Geist, and Maple Mono NF on Arch Linux, or Maple Mono NF on macOS. |
 | `kitty` | Installs Kitty on Arch Linux, Fedora, and macOS and deploys its terminal configuration. |
 | `noctalia` | Installs Noctalia on Arch Linux and Fedora, skips the default theme group, and deploys Noctalia theme settings for LazyVim, fzf in Nushell, and Yazi. |

@@ -29,8 +29,7 @@ Run the matching commands in the container shell. Bootstrap installs packages an
 mise bootstrap
 
 # Fedora
-mise -E fedora bootstrap --only tools
-mise -E fedora exec -- mise -E fedora bootstrap
+mise -E fedora bootstrap
 ```
 
-On Fedora, install the tools first, then run bootstrap with those tools on `PATH` for the hooks.
+On Fedora, the hooks install the profile's tools through `mise exec` when they need them.
